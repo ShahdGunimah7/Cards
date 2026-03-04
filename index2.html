@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(135deg,#ff9ecf,#ffd6e7);
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.heart{
+font-size:80px;
+cursor:pointer;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin:10px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4b8b;
+color:white;
+}
+
+#no{
+background:#eee;
+position:absolute;
+}
+
+#message{
+font-size:28px;
+color:#ff2b7a;
+margin-top:20px;
+}
+
+.flying-heart{
+position:fixed;
+font-size:25px;
+animation:fly 3s linear infinite;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-800px);
+opacity:0;
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<div id="start">
+<div class="heart" onclick="showQuestion()">💖</div>
+<p>مرحبا حبي</p>
+</div>
+
+<div id="question" style="display:none">
+
+<h2>بتحبني؟</h2>
+
+<button id="yes" onclick="love()">نعم</button>
+<button id="no">لا</button>
+
+<div id="message"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function showQuestion(){
+document.getElementById("start").style.display="none"
+document.getElementById("question").style.display="block"
+}
+
+const noBtn=document.getElementById("no")
+
+noBtn.addEventListener("mouseover",()=>{
+const x=Math.random()*300
+const y=Math.random()*200
+
+noBtn.style.left=x+"px"
+noBtn.style.top=y+"px"
+})
+
+function love(){
+
+document.getElementById("message").innerHTML="I LOVE YOU ❤️"
+
+for(let i=0;i<30;i++){
+
+let heart=document.createElement("div")
+heart.innerHTML="💖"
+heart.className="flying-heart"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.top="100vh"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},3000)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
