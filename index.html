@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💖</title>
+  <style>
+    body{
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(circle at top, #ffe6f0, #fff);
+      color:#222;
+    }
+    .card{
+      width:min(520px, 92vw);
+      background:#ffffffcc;
+      backdrop-filter: blur(6px);
+      border:1px solid #ffd1e3;
+      border-radius:24px;
+      padding:28px 22px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.08);
+      text-align:center;
+    }
+    .heart{
+      font-size:76px;
+      cursor:pointer;
+      user-select:none;
+      animation: pulse 1.2s infinite;
+      display:inline-block;
+      margin-bottom:10px;
+    }
+    @keyframes pulse{
+      0%,100%{ transform: scale(1); }
+      50%{ transform: scale(1.12); }
+    }
+    h1{ margin:8px 0 6px; font-size:26px; }
+    p{ margin:6px 0 16px; opacity:.8; }
+    .hidden{ display:none; }
+    .q{ font-size:20px; margin:14px 0 12px; }
+    .btns{
+      display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+      position: relative;
+      padding-top: 6px;
+    }
+    button{
+      border:0; border-radius:14px;
+      padding:12px 18px;
+      font-size:16px;
+      cursor:pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,.08);
+      transition: transform .08s ease;
+    }
+    button:active{ transform: scale(.98); }
+    #yes{ background:#ff4d88; color:#fff; }
+    #no{
+      background:#f1f1f1; color:#333;
+      position: relative;
+    }
+    .msg{
+      margin-top:18px;
+      font-size:26px;
+      font-weight:700;
+      color:#ff2e7a;
+      min-height: 34px;
+    }
+    .note{ font-size:13px; opacity:.6; margin-top:10px;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="stage1">
+      <div class="heart" id="heart" title="اضغطني">💖</div>
+      <h1>مرحبا حبي</h1>
+      <p>اضغط على القلب 😊</p>
+    </div>
+
+    <div id="stage2" class="hidden">
+      <div class="q">بتحبني؟</div>
+      <div class="btns" id="btnArea">
+        <button id="yes">نعم ✅</button>
+        <button id="no">لا ❌</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      <div class="note">ملاحظة: جرب اكبس لا 😄</div>
+    </div>
+  </div>
+
+  <script>
+    const heart = document.getElementById('heart');
+    const stage1 = document.getElementById('stage1');
+    const stage2 = document.getElementById('stage2');
+    const noBtn  = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const msg    = document.getElementById('msg');
+    const btnArea= document.getElementById('btnArea');
+
+    heart.addEventListener('click', () => {
+      stage1.classList.add('hidden');
+      stage2.classList.remove('hidden');
+    });
+
+    yesBtn.addEventListener('click', () => {
+      msg.textContent = "I love you ❤️";
+      // اختياري: تعطيل الأزرار بعد "نعم"
+      yesBtn.disabled = true;
+      noBtn.disabled  = true;
+      noBtn.style.cursor = "not-allowed";
+    });
+
+    function moveNoButton(){
+      // مساحة الحركة داخل منطقة الأزرار
+      const areaRect = btnArea.getBoundingClientRect();
+      const btnRect  = noBtn.getBoundingClientRect();
+
+      const maxX = areaRect.width  - btnRect.width;
+      const maxY = 120; // ارتفاع بسيط للحركة
+
+      const x = Math.random() * Math.max(0, maxX);
+      const y = Math.random() * Math.max(0, maxY);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+    }
+
+    // يهرب عند اقتراب الماوس أو اللمس
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, {passive:false});
+  </script>
+</body>
+</html>
